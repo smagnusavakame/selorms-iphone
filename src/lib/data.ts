@@ -317,6 +317,22 @@ export const musicData = {
   ],
 };
 
+// ---------- Now — what I'm doing right now ----------
+export type Now = {
+  building: string;
+  reading: string;
+  listening: string;
+};
+
+export const now: Now = {
+  building:
+    "A course-planning agent for Stanford — natural-language queries over the Bulletin, powered by DSPy and ReAct.",
+  reading:
+    "The Alignment Problem by Brian Christian. Also CS107 lecture notes, usually at 11pm the night before.",
+  listening:
+    "Asake's Work of Art on loop. The 'Accra summer' playlist when I need to feel at home.",
+};
+
 // ---------- Find Me — where I am and where I've been ----------
 export const findMeData = {
   current: {
