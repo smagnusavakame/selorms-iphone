@@ -22,6 +22,7 @@ type Props = {
  */
 export default function PhoneFrame({ children, wallpaper = "home" }: Props) {
   const [time, setTime] = useState<string>("");
+  const [lockSrc, setLockSrc] = useState("/wallpapers/lock.jpg");
 
   useEffect(() => {
     const tick = () => {
@@ -64,11 +65,12 @@ export default function PhoneFrame({ children, wallpaper = "home" }: Props) {
           {isPhotoWallpaper && (
             <>
               <Image
-                src="/wallpapers/home.jpg"
+                src={wallpaper === "lock" ? lockSrc : "/wallpapers/home.jpg"}
                 alt=""
                 fill
                 className="object-cover"
                 priority
+                onError={() => setLockSrc("/wallpapers/home.jpg")}
               />
               {/* Readability overlay so white status bar text stays legible */}
               <div className="absolute inset-0 z-[1] bg-black/30" />
