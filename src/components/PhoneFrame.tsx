@@ -44,7 +44,7 @@ export default function PhoneFrame({ children, wallpaper = "home" }: Props) {
       : "bg-black";
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-zinc-900 via-black to-zinc-950 sm:p-6">
+    <div className="min-h-screen w-full flex items-center justify-center bg-mesh sm:p-6">
       {/* Outer phone body */}
       <div
         className="
