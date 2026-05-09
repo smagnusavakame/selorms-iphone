@@ -54,29 +54,8 @@ body {
   border-radius: 9999px;
 }
 
-/* Stanford cardinal wallpaper — bold layered abstract.
-   Cardinal red dominates, with warm highlights and deep dusk shadow.
-   The conic gradient adds the structured "iOS abstract wallpaper" feel. */
-.wallpaper-stanford-dusk {
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 100, 100, 0.45) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 50% at 20% 80%, rgba(140, 21, 21, 0.95) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 50% at 85% 60%, rgba(212, 75, 75, 0.7) 0%, transparent 60%),
-    conic-gradient(from 200deg at 50% 50%,
-      #8C1515 0deg,
-      #B83232 60deg,
-      #4A0808 180deg,
-      #2A0404 280deg,
-      #8C1515 360deg);
-  background-blend-mode: screen, normal, screen, normal;
-}
-
-/* Subtle noise overlay so the wallpaper doesn't look like flat gradient — gives it texture */
-.wallpaper-noise::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+/* Noise texture layer — applied as an explicit div on top of the photo wallpaper */
+.wallpaper-noise-layer {
   opacity: 0.08;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");

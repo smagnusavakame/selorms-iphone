@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 type Props = {
   children: ReactNode;
@@ -35,12 +36,12 @@ export default function PhoneFrame({ children, wallpaper = "home" }: Props) {
     return () => clearInterval(id);
   }, []);
 
-  const wallpaperClass =
-    wallpaper === "lock" || wallpaper === "home"
-      ? "wallpaper-stanford-dusk wallpaper-noise"
-      : wallpaper === "white"
-        ? "bg-white"
-        : "bg-black";
+  const isPhotoWallpaper = wallpaper === "home" || wallpaper === "lock";
+  const wallpaperClass = isPhotoWallpaper
+    ? ""
+    : wallpaper === "white"
+      ? "bg-white"
+      : "bg-black";
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-zinc-900 via-black to-zinc-950 sm:p-6">
@@ -60,6 +61,21 @@ export default function PhoneFrame({ children, wallpaper = "home" }: Props) {
         <div
           className={`relative w-full h-full ${wallpaperClass} overflow-hidden`}
         >
+          {isPhotoWallpaper && (
+            <>
+              <Image
+                src="/wallpapers/home.jpg"
+                alt=""
+                fill
+                className="object-cover"
+                priority
+              />
+              {/* Readability overlay so white status bar text stays legible */}
+              <div className="absolute inset-0 z-[1] bg-black/30" />
+              {/* Noise texture — matches the old wallpaper-noise feel */}
+              <div className="absolute inset-0 z-[2] pointer-events-none wallpaper-noise-layer" />
+            </>
+          )}
           {/* Status bar — time pinned to left third, signals to right third,
               middle third reserved for the dynamic island */}
           <div className="absolute top-0 inset-x-0 z-30 flex items-center justify-between px-7 pt-3.5 text-white text-[15px] font-semibold tabular-nums select-none">
